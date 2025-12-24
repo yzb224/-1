@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.repository.VoucherEntryRepository">
+    
+    <!-- 定义凭证分录结果映射 -->
+    <resultMap id="VoucherEntryResultMap" type="com.financial.model.VoucherEntry">
+        <id property="id" column="id" />
+        <result property="voucherId" column="voucher_id" />
+        <result property="accountId" column="account_id" />
+        <result property="code" column="account_code" />
+        <result property="debit" column="debit" />
+        <result property="credit" column="credit" />
+        <result property="abstractInfo" column="description" />
+    </resultMap>
+    
+    <!-- 查询所有凭证分录 -->
+    <select id="findAll" resultMap="VoucherEntryResultMap">
+        SELECT ve.*, a.code as account_code 
+        FROM voucher_entry ve
+        LEFT JOIN account a ON ve.account_id = a.id
+    </select>
+    
+    <!-- 根据ID查询凭证分录 -->
+    <select id="getById" resultMap="VoucherEntryResultMap">
+        SELECT ve.*, a.code as account_code 
+        FROM voucher_entry ve
+        LEFT JOIN account a ON ve.account_id = a.id
+        WHERE ve.id = #{id}
+    </select>
+    
+    <!-- 根据凭证ID查询所有分录 -->
+    <select id="findByVoucherId" resultMap="VoucherEntryResultMap">
+        SELECT ve.*, a.code as account_code 
+        FROM voucher_entry ve
+        LEFT JOIN account a ON ve.account_id = a.id
+        WHERE ve.voucher_id = #{voucherId}
+    </select>
+    
+    <!-- 添加凭证分录 -->
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO voucher_entry (voucher_id, account_id, debit, credit, description)
+        VALUES (#{voucherId}, #{accountId, jdbcType=INTEGER}, #{debit}, #{credit}, #{abstractInfo})
+    </insert>
+    
+    <!-- 批量添加凭证分录 -->
+    <insert id="batchSave">
+        INSERT INTO voucher_entry (voucher_id, account_id, debit, credit, description)
+        VALUES
+        <foreach collection="list" item="entry" separator=",">
+            (#{entry.voucherId}, #{entry.accountId, jdbcType=INTEGER}, #{entry.debit}, #{entry.credit}, #{entry.abstractInfo})
+        </foreach>
+    </insert>
+    
+    <!-- 更新凭证分录 -->
+    <update id="update">
+        UPDATE voucher_entry 
+        SET account_id = #{accountId, jdbcType=INTEGER}, 
+            debit = #{debit}, 
+            credit = #{credit}, 
+            description = #{abstractInfo}
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除凭证分录 -->
+    <delete id="remove">
+        DELETE FROM voucher_entry WHERE id = #{id}
+    </delete>
+    
+    <!-- 根据凭证ID删除所有分录 -->
+    <delete id="removeByVoucherId">
+        DELETE FROM voucher_entry WHERE voucher_id = #{voucherId}
+    </delete>
+</mapper>

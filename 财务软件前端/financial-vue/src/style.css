@@ -1,0 +1,677 @@
+/* 全局样式重置 */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+}
+
+/* 财务软件主容器 */
+.financial-software {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* 顶部导航栏 */
+.header {
+  height: 50px;
+  background-color: #2c3e50;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+}
+
+.current-period {
+  font-size: 16px;
+  color: #fff;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px;
+  border-radius: 4px;
+  transition: background-color 0.3s;
+  cursor: pointer;
+}
+
+.user-info:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 主要内容区域 */
+.main-content {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* 左侧导航栏 */
+.side-nav {
+  width: 240px;
+  background-color: #f8f9fa;
+  border-right: 1px solid #dee2e6;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+/* Element Plus Tabs 样式定制 */
+.el-tabs {
+  height: calc(100% - 70px);
+}
+
+.el-tabs__header {
+  margin-bottom: 0;
+}
+
+.el-tabs__nav {
+  border-right: 1px solid #e4e7ed;
+}
+
+.el-tabs--left .el-tabs__item {
+  text-align: left;
+  padding-left: 20px;
+  height: 48px;
+  line-height: 48px;
+  border-right: 3px solid transparent;
+}
+
+.el-tabs--left .el-tabs__item.is-active {
+  border-right-color: #3498db;
+  background-color: #ecf5ff;
+  color: #3498db;
+}
+
+.el-tabs--left .el-tabs__active-bar {
+  width: 3px;
+  height: auto;
+  background-color: #3498db;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.tab-content {
+  padding: 16px;
+}
+
+.tab-item {
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.tab-item:hover {
+  background-color: #f0f2f5;
+}
+
+.tab-item.active {
+  background-color: #3498db;
+  color: white;
+}
+
+/* 右侧内容区域 */
+.content-area {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: white;
+}
+
+/* 记账凭证容器 */
+.voucher-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+/* 凭证头部 */
+.voucher-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.voucher-header h2 {
+  font-size: 24px;
+  color: #333;
+  font-weight: 600;
+}
+
+.voucher-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.prev-btn, .next-btn {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ddd;
+  background-color: white;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+}
+
+.prev-btn:hover, .next-btn:hover {
+  background-color: #f5f5f5;
+  border-color: #3498db;
+  color: #3498db;
+}
+
+/* 凭证字号选择区域 */
+.voucher-number-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: #f8f9fa;
+  border-radius: 6px;
+}
+
+.voucher-number-section label {
+  font-weight: 500;
+  color: #333;
+  font-size: 14px;
+}
+
+/* Element Plus Select 样式调整 */
+.el-select {
+  font-size: 14px;
+}
+
+.el-select .el-input__inner {
+  border-radius: 4px;
+  border-color: #dcdfe6;
+  transition: border-color 0.3s;
+}
+
+.el-select .el-input__inner:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* 凭证字号输入框样式 */
+.voucher-number-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.voucher-number-input input[type="number"] {
+  width: 60px;
+  height: 32px;
+  padding: 6px 8px;
+  border: 1px solid #dcdfe6;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.voucher-number-input input[type="number"]:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+}
+
+/* 附件信息 */
+.attachment-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.attachment-info label {
+  font-weight: 500;
+  color: #333;
+}
+
+.attachment-count {
+  width: 80px;
+  padding: 6px 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  text-align: center;
+}
+
+.upload-btn {
+  padding: 6px 16px;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.3s;
+}
+
+.upload-btn:hover {
+  background-color: #2980b9;
+}
+
+/* 凭证表格 */
+.voucher-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  table-layout: fixed;
+}
+
+.voucher-table th,
+.voucher-table td {
+  border: 1px solid #ddd;
+  padding: 6px;
+  text-align: center;
+  height: 40px;
+}
+
+/* 设置列宽 */
+.voucher-table th:first-child,
+.voucher-table td:first-child {
+  width: 5%;
+  min-width: 40px;
+}
+
+.voucher-table th:nth-child(2),
+.voucher-table td:nth-child(2) {
+  width: 14%;
+  min-width: 110px;
+}
+
+.voucher-table th:nth-child(3),
+.voucher-table td:nth-child(3) {
+  width: 24%;
+  min-width: 180px;
+}
+
+.voucher-table th:nth-child(4),
+.voucher-table td:nth-child(4) {
+  width: 12%;
+  min-width: 90px;
+}
+
+.voucher-table th:nth-child(5),
+.voucher-table td:nth-child(5),
+.voucher-table th:nth-child(6),
+.voucher-table td:nth-child(6) {
+  width: 22.5%;
+  min-width: 160px;
+}
+
+.voucher-table th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 表头样式 */
+.header-row th {
+  background-color: #f0f7ff;
+  border-bottom: 1px solid #ddd;
+  font-weight: bold;
+}
+
+.subheader-row th {
+  background-color: #f8f9fa;
+  padding: 4px;
+  font-size: 11px;
+  font-weight: normal;
+}
+
+/* 金额表头样式 */
+.amount-header {
+  display: flex;
+  justify-content: space-around;
+  font-size: 11px;
+  font-weight: normal;
+  padding: 0 8px;
+}
+
+.amount-header span {
+  flex: 1;
+  text-align: center;
+  min-width: 18px;
+}
+
+/* 单元格样式 */
+.summary-cell,
+.subject-cell,
+.quantity-cell {
+  text-align: left !important;
+}
+
+.summary-input,
+.subject-input,
+.quantity-input {
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 12px;
+  resize: none;
+  min-height: 40px;
+}
+
+.subject-input {
+  min-height: 60px;
+}
+
+.quantity-input {
+  min-height: 40px;
+}
+
+/* 金额单元格样式 */
+.amount-cell {
+  padding: 0 !important;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 单金额输入框样式 - 保留以便向后兼容 */
+.single-amount-input {
+  width: 100%;
+  height: 32px;
+  text-align: right;
+  border: 1px solid #ddd;
+  border-radius: 2px;
+  font-size: 12px;
+  padding: 0 8px;
+  line-height: 32px;
+  background-color: white;
+  font-family: 'Arial', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.single-amount-input:focus {
+  outline: none;
+  border-color: #3498db;
+  background-color: #f0f7ff;
+}
+
+.single-amount-input.total-digit {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+  border: none;
+}
+
+/* 数字输入框容器样式 */
+.digit-inputs {
+  display: flex;
+  width: 100%;
+  position: relative;
+  height: 100%;
+  min-height: 40px;
+}
+
+/* 移除金额输入框之间的垂直线 */
+
+/* 数字输入框样式 */
+.digit-input {
+  width: 8.33%; /* 100% / 12 大约是8.33% */
+  height: 32px;
+  text-align: center;
+  border: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+  font-size: 12px;
+  padding: 2px;
+  line-height: 32px;
+  background-color: white;
+  transition: all 0.3s ease;
+}
+
+/* 移除元位右侧的红线 */
+
+.digit-input:last-child {
+  border-right: 1px solid #ddd;
+}
+
+.digit-input:focus {
+  outline: none;
+  background-color: #f0f7ff;
+  border-color: #3498db;
+  font-weight: bold;
+}
+
+/* 合计行的数字输入框样式 */
+.digit-input.total-digit {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+/* 行号列样式 */
+.row-number {
+  font-weight: 600;
+  background-color: #f8f9fa;
+  color: #666;
+  font-size: 11px;
+}
+
+/* 合计行样式 */
+.total-row {
+  background-color: #f8f9fa;
+  font-weight: 600;
+}
+
+.total-label {
+  text-align: right !important;
+  padding-right: 12px !important;
+}
+
+.total-digit {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.total-text-row {
+  background-color: #f0f7ff;
+  font-size: 14px;
+}
+
+.total-text {
+  text-align: right !important;
+  padding-right: 20px !important;
+  /* 调整colspan以匹配新的列数 */
+  text-align: right !important;
+  padding-right: 20px !important;
+}
+
+/* 制单人信息和操作按钮 */
+.creator-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 15px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.creator-info span {
+  font-size: 14px;
+  color: #666;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.save-new-btn,
+.save-btn,
+.draft-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.save-new-btn {
+  background-color: #27ae60;
+  color: white;
+}
+
+.save-new-btn:hover {
+  background-color: #229954;
+}
+
+.save-btn {
+  background-color: #3498db;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #2980b9;
+}
+
+.draft-btn {
+  background-color: #95a5a6;
+  color: white;
+}
+
+.draft-btn:hover {
+  background-color: #7f8c8d;
+}
+
+/* 响应式设计 */
+@media (max-width: 1200px) {
+  .side-nav {
+    width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-content {
+    flex-direction: column;
+  }
+  
+  .side-nav {
+    width: 100%;
+    height: auto;
+    border-right: none;
+    border-bottom: 1px solid #dee2e6;
+  }
+  
+  .el-tabs--left {
+    display: flex;
+    overflow-x: auto;
+  }
+  
+  .el-tabs--left .el-tabs__header {
+    width: auto;
+    border-right: none;
+    border-bottom: 1px solid #e4e7ed;
+  }
+  
+  .el-tabs--left .el-tabs__nav {
+    flex-direction: row;
+    border-right: none;
+    border-bottom: none;
+  }
+  
+  .el-tabs--left .el-tabs__item {
+    padding: 0 20px;
+    text-align: center;
+  }
+  
+  .el-tabs--left .el-tabs__active-bar {
+    width: auto;
+    height: 3px;
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+  }
+  
+  .tab-content {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px;
+  }
+  
+  .tab-item {
+    margin-bottom: 0;
+    min-width: 100px;
+    text-align: center;
+  }
+  
+  .content-area {
+    padding: 10px;
+  }
+  
+  .voucher-container {
+    padding: 15px;
+  }
+  
+  .voucher-header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .creator-info {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .action-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

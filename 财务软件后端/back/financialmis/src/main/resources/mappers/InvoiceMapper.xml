@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.financial.repository.InvoiceRepository">
+    
+    <!-- 定义发票结果映射 -->
+    <resultMap id="InvoiceResultMap" type="com.financial.model.Invoice">
+        <id property="id" column="id" />
+        <result property="code" column="code" />
+        <result property="invoiceDate" column="invoice_date" />
+        <result property="customerId" column="customer_id" />
+        <result property="supplierId" column="supplier_id" />
+        <result property="projectId" column="project_id" />
+        <result property="explanation" column="explanation" />
+        <result property="invoiceType" column="invoice_type" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+        
+        <!-- 关联查询发票行项目 -->
+        <collection property="items" ofType="com.financial.model.InvoiceItem" 
+                   select="com.financial.repository.InvoiceItemRepository.findByInvoiceId" 
+                   column="id" />
+    </resultMap>
+    
+    <!-- 查询所有发票 -->
+    <select id="findAll" resultMap="InvoiceResultMap">
+        SELECT * FROM invoice
+    </select>
+    
+    <!-- 根据ID查询发票 -->
+    <select id="getById" resultMap="InvoiceResultMap">
+        SELECT * FROM invoice WHERE id = #{id}
+    </select>
+    
+    <!-- 添加发票 -->
+    <insert id="save" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO invoice (code, invoice_date, customer_id, supplier_id, 
+                           project_id, explanation, invoice_type, created_at, updated_at)
+        VALUES (#{code}, #{invoiceDate}, #{customerId}, #{supplierId}, 
+               #{projectId}, #{explanation}, #{invoiceType}, #{createdAt}, #{updatedAt})
+    </insert>
+    
+    <!-- 更新发票信息 -->
+    <update id="update">
+        UPDATE invoice 
+        SET code = #{code}, 
+            invoice_date = #{invoiceDate}, 
+            customer_id = #{customerId}, 
+            supplier_id = #{supplierId}, 
+            project_id = #{projectId}, 
+            explanation = #{explanation}, 
+            invoice_type = #{invoiceType}, 
+            updated_at = #{updatedAt}
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 删除发票 -->
+    <delete id="remove">
+        DELETE FROM invoice WHERE id = #{id}
+    </delete>
+</mapper>

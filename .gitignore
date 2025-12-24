@@ -1,0 +1,18 @@
+# Java/Maven 项目 
+target/ 
+*.class 
+*.jar 
+ECHO 处于打开状态。
+# 前端项目 
+node_modules/ 
+dist/ 
+build/ 
+ECHO 处于打开状态。
+# IDE 
+.idea/ 
+*.iml 
+.vscode/ 
+ECHO 处于打开状态。
+# 环境文件 
+.env 
+*.log 
